@@ -1,38 +1,36 @@
-# Welcome to React Router!
+# Personal Website
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Luke's personal website, built with Effect 4 and Effect UI. The app uses
+Effect UI's typed router, Component/Model/message runtime, headless UI kit,
+and server rendering with browser hydration. Styling is Tailwind CSS v4.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Development
 
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+Install dependencies:
 
 ```bash
-npm install
+bun install
 ```
 
-### Development
-
-Start the development server with HMR:
+Start the development server:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The site is available at `http://localhost:3000`.
+
+## Checks and build
+
+```bash
+bun run typecheck
+bun run build
+bun run start
+```
+
+`bun run build` writes the client assets to `build/client` and the server
+renderer to `build/server`. `bun run start` serves both through
+`scripts/serve.ts` and applies the site's Content Security Policy.
 
 ## Article compilation
 
@@ -66,55 +64,3 @@ bun run articles:theme:check
 All published article parts are compiled directly through Calepin. Article 4
 diagrams exist only under `public/assets/articles/simplex_trees`; the theme
 generator updates their semantic foreground attributes from `app/app.css` in place.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.

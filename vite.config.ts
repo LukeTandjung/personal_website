@@ -1,12 +1,23 @@
-import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
+import { plugin as htmlServer } from "effect/ui/html/HtmlServerVite";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
-  base: "/",
+  plugins: [
+    tailwindcss(),
+    htmlServer({
+      entry: "/app/entry.server.ts",
+      serverOutDir: "build/server",
+    }),
+  ],
+  resolve: {
+    tsconfigPaths: true,
+  },
+  build: {
+    outDir: "build/client",
+    emptyOutDir: true,
+  },
   server: {
     port: 3000,
   },
-  plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
 });

@@ -7,35 +7,19 @@
     "articles:theme": "bun run scripts/generateArticleTypstTheme.ts",
     "articles:theme:check": "bun run scripts/generateArticleTypstTheme.ts --check",
     "articles:compile": "bash scripts/compile-articles.sh",
-    "build": "react-router build",
-    "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
+    "build": "vite build",
+    "dev": "vite",
+    "start": "NODE_ENV=production bun run scripts/serve.ts",
+    "typecheck": "tsc"
   },
   "dependencies": {
-    "@base-ui-components/react": "^1.0.0-beta.2",
-    "@react-router/node": "^7.7.1",
-    "@react-router/serve": "^7.7.1",
-    "dompurify": "^3.2.6",
-    "effect": "^3.17.10",
-    "embla-carousel-auto-scroll": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
-    "isbot": "^5.1.27",
-    "jsdom": "^26.1.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router": "^7.7.1"
+    "effect": "^4.2.1"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.7.1",
-    "@tailwindcss/vite": "^4.1.4",
-    "@types/jsdom": "^21.1.7",
-    "@types/node": "^20",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "tailwindcss": "^4.1.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5.8.3",
-    "vite": "^6.3.3",
-    "vite-tsconfig-paths": "^5.1.4"
+    "vite": "^8.4.4"
   }
 }
