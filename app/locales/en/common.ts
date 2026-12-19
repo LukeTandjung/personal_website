@@ -1,13 +1,8 @@
 import { type Common } from "types";
-import { ArrowLeftIcon, ArrowRightIcon, MenuIcon } from "components";
 
 export const commonEn: Common = {
   nav: [{ name: "about" }, { name: "articles" }, { name: "contacts" }],
-  tool: [
-    { name: "back", Icon: ArrowLeftIcon },
-    { name: "next", Icon: ArrowRightIcon },
-    { name: "menu", Icon: MenuIcon },
-  ],
+  tool: [{ name: "back" }, { name: "next" }, { name: "menu" }],
   contacts: [
     {
       name: "github",

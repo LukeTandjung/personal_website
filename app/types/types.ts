@@ -1,60 +1,77 @@
-import * as React from "react";
+import { Schema } from "effect";
 
-export type Tone = "info" | "success" | "warning" | "danger";
+export const ToneSchema = Schema.Literals(["info", "success", "warning", "danger"]);
+export type Tone = typeof ToneSchema.Type;
 
-export interface Section {
-  name: "about" | "articles" | "contacts";
-}
+export const SectionNameSchema = Schema.Literals(["about", "articles", "contacts"]);
+export type SectionName = typeof SectionNameSchema.Type;
 
-export interface Tool {
-  name: "back" | "next" | "menu";
-  Icon: React.ElementType;
-}
+export const SectionSchema = Schema.Struct({
+  name: SectionNameSchema,
+});
+export type Section = typeof SectionSchema.Type;
 
-export interface Contact {
-  name: string;
-  href: string;
-}
+export const ToolNameSchema = Schema.Literals(["back", "next", "menu"]);
+export type ToolName = typeof ToolNameSchema.Type;
 
-export interface PhotoPosition {
-  top?: string | undefined;
-  left?: string | undefined;
-  right?: string | undefined;
-}
+export const ToolSchema = Schema.Struct({
+  name: ToolNameSchema,
+});
+export type Tool = typeof ToolSchema.Type;
 
-export interface Photo {
-  src: string;
-  caption: string;
-  width: number;
-  rotate: number;
-  inline?: boolean | undefined;
-  position?: PhotoPosition | undefined;
-}
+export const ContactSchema = Schema.Struct({
+  name: Schema.String,
+  href: Schema.String,
+});
+export type Contact = typeof ContactSchema.Type;
 
-export interface Project {
-  name: string;
-  status: "in progress" | "live" | "discontinued";
-  image_url?: string | undefined;
-  description: string;
-  project_url?: string | undefined;
-}
+export const PhotoPositionSchema = Schema.Struct({
+  top: Schema.optional(Schema.String),
+  left: Schema.optional(Schema.String),
+  right: Schema.optional(Schema.String),
+});
+export type PhotoPosition = typeof PhotoPositionSchema.Type;
 
-export interface Article {
-  title: string;
-  description: string;
-  meta_data: string;
-  article_index?: number | undefined;
-  parts: Array<number>;
-}
+export const PhotoSchema = Schema.Struct({
+  src: Schema.String,
+  caption: Schema.String,
+  width: Schema.Number,
+  rotate: Schema.Number,
+  inline: Schema.optional(Schema.Boolean),
+  position: Schema.optional(PhotoPositionSchema),
+});
+export type Photo = typeof PhotoSchema.Type;
 
-export interface Common {
-  nav: Array<Section>;
-  tool: Array<Tool>;
-  contacts: Array<Contact>;
-  introduction: Array<string>;
-  interests: Array<string>;
-  books: Array<string>;
-  projects: Array<Project>;
-  photos: Array<Photo>;
-  articles: Array<Article>;
-}
+export const ProjectStatusSchema = Schema.Literals(["in progress", "live", "discontinued"]);
+export type ProjectStatus = typeof ProjectStatusSchema.Type;
+
+export const ProjectSchema = Schema.Struct({
+  name: Schema.String,
+  status: ProjectStatusSchema,
+  image_url: Schema.optional(Schema.String),
+  description: Schema.String,
+  project_url: Schema.optional(Schema.String),
+});
+export type Project = typeof ProjectSchema.Type;
+
+export const ArticleSchema = Schema.Struct({
+  title: Schema.String,
+  description: Schema.String,
+  meta_data: Schema.String,
+  article_index: Schema.Number,
+  parts: Schema.Array(Schema.Number),
+});
+export type Article = typeof ArticleSchema.Type;
+
+export const CommonSchema = Schema.Struct({
+  nav: Schema.Array(SectionSchema),
+  tool: Schema.Array(ToolSchema),
+  contacts: Schema.Array(ContactSchema),
+  introduction: Schema.Array(Schema.String),
+  interests: Schema.Array(Schema.String),
+  books: Schema.Array(Schema.String),
+  projects: Schema.Array(ProjectSchema),
+  photos: Schema.Array(PhotoSchema),
+  articles: Schema.Array(ArticleSchema),
+});
+export type Common = typeof CommonSchema.Type;

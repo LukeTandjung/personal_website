@@ -110,9 +110,9 @@
   --tone-surface: var(--color-tint-red);
 }
 
-/* Shared BaseUI Dialog popup animation (polaroid zoom, drawn project card).
+/* Shared Effect UI Dialog popup animation (polaroid zoom, drawn project card).
    The popup rests at the centre (--popup-*) and enters/leaves from the
-   trigger's spot (--popup-from-*), following the Base UI transition pattern:
+   trigger's spot (--popup-from-*), following the Effect UI transition pattern:
    [data-starting-style] is the first frame, [data-ending-style] the exit. */
 .paper-popup {
   translate: var(--popup-translate, -50% -50%);
